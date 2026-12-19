@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Judge Engine Sentetik Testleri</title>
+    <style>
+        body { margin: 0; padding: 0; font-family: sans-serif; }
+        
+        /* 1. semantic-role & computed-style (PASS) */
+        h1[data-calibration-role="hero-title-pass"] {
+            color: rgb(255, 0, 0);
+        }
+        
+        /* 1. semantic-role (FAIL) - Yanlis etiket, h2 olmaliydi */
+        div[data-calibration-role="hero-title-fail"] {
+            color: rgb(255, 0, 0);
+        }
+        
+        /* 3. geometry-painted-bounds-containment (PASS) */
+        .container-pass {
+            width: 200px;
+            height: 200px;
+            overflow: hidden;
+            background: #eee;
+            position: relative;
+        }
+        .container-pass > div[data-calibration-role="logo-pass"] {
+            width: 100px; height: 100px; background: blue;
+        }
+
+        /* 3. geometry-painted-bounds-containment (FAIL) - Tasan icerik */
+        .container-fail {
+            width: 200px;
+            height: 200px;
+            background: #eee;
+            position: relative;
+        }
+        .container-fail > div[data-calibration-role="logo-fail"] {
+            width: 300px; height: 100px; background: red;
+        }
+        
+        /* 4. geometry-viewport-overflow (PASS) */
+        div[data-calibration-role="viewport-pass"] {
+            width: 100vw;
+            height: 50px;
+            background: green;
+        }
+        
+        /* 4. geometry-viewport-overflow (FAIL) */
+        div[data-calibration-role="viewport-fail"] {
+            width: 110vw; /* Tasar */
+            height: 50px;
+            background: red;
+        }
+
+        /* 5. asset-loaded (PASS) */
+        img[data-calibration-role="image-pass"] {
+            width: 100px;
+            height: 100px;
+            display: block;
+        }
+
+        /* 5. asset-loaded (FAIL) - 0x0 boyut, bozuk yukleme simulasyonu */
+        img[data-calibration-role="image-fail"] {
+            width: 0px;
+            height: 0px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <h1 data-calibration-role="hero-title-pass">Pass Title</h1>
+    <div data-calibration-role="hero-title-fail">Fail Title</div>
+    
+    <div class="container-pass">
+        <div data-calibration-role="logo-pass"></div>
+    </div>
+    
+    <div class="container-fail">
+        <div data-calibration-role="logo-fail"></div>
+    </div>
+
+    <div data-calibration-role="viewport-pass"></div>
+    <div data-calibration-role="viewport-fail"></div>
+
+    <!-- The image src is deliberately left empty, but width/height is set by CSS for PASS, and hidden for FAIL -->
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-calibration-role="image-pass" />
+    <img src="" data-calibration-role="image-fail" />
+    
+    <div data-calibration-role="mounted-pass">I am mounted</div>
+    <!-- mounted-fail is NOT in DOM -->
+</body>
+</html>

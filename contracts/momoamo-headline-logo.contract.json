@@ -1,0 +1,32 @@
+{
+  "_meta": {
+    "component": "headline-logo-transform",
+    "kaynak": "GIZLI (evidence pack'te). Bu contract coder'a KILITLI verilir; coder degistiremez.",
+    "viewport": "Desktop 1440x900. Mobil V1 sonrasi.",
+    "kapsam": "V1 desktop — momoamo V1'in dustugu + gorsel-kapi'nin yakaladigi tum eksenler: h1 semantik/font/renk/konum, wordmark viewport+overlap, NAV varligi+konumu, CTA ok varligi, 5 foto KESIN konum, page no-hscroll."
+  },
+  "viewport": { "width": 1440, "height": 900 },
+  "assertions": [
+    { "role": "hero-title", "trigger": "scrollY:0", "type": "semantic-role", "expected": { "tag": "h1" } },
+    { "role": "hero-title", "trigger": "scrollY:0", "type": "computed-style", "expected": { "property": "color", "value": "rgb(222, 255, 78)" } },
+    { "role": "hero-title", "trigger": "scrollY:0", "type": "computed-style", "expected": { "property": "font-size", "value": "72px" } },
+    { "role": "hero-title", "trigger": "scrollY:0", "type": "geometry-rect", "expected": { "x": 347, "y": 359, "w": 745, "h": 144, "tol": 40 } },
+    { "role": "word", "trigger": "scrollY:0", "type": "lifecycle-state", "expected": { "state": "mounted" } },
+    { "role": "word", "trigger": "scrollY:0", "type": "geometry-painted-bounds-containment", "expected": {} },
+    { "role": "word", "trigger": "scrollY:0", "type": "geometry-viewport-overflow", "expected": {} },
+    { "role": "hero-title", "trigger": "scrollY:0", "type": "geometry-no-overlap", "expected": { "other": "word" } },
+    { "trigger": "scrollY:0", "type": "page-horizontal-overflow", "expected": {} },
+
+    { "role": "nav-social-1", "trigger": "scrollY:0", "type": "lifecycle-state", "expected": { "state": "mounted" } },
+    { "role": "nav-cta-2", "trigger": "scrollY:0", "type": "lifecycle-state", "expected": { "state": "mounted" } },
+    { "role": "nav-cta-2", "trigger": "scrollY:0", "type": "geometry-rect", "expected": { "x": 1185, "y": 28, "w": 159, "h": 44, "tol": 40 } },
+    { "role": "hero-button-icon", "trigger": "scrollY:0", "type": "lifecycle-state", "expected": { "state": "mounted" } },
+
+    { "role": "photo-1", "trigger": "scrollY:0", "type": "asset-loaded", "expected": {} },
+    { "role": "photo-1", "trigger": "scrollY:0", "type": "geometry-rect", "expected": { "x": 1064, "y": 243, "w": 280, "h": 420, "tol": 45 } },
+    { "role": "photo-2", "trigger": "scrollY:0", "type": "geometry-rect", "expected": { "x": 206, "y": 389, "w": 136, "h": 204, "tol": 45 } },
+    { "role": "photo-3", "trigger": "scrollY:0", "type": "geometry-rect", "expected": { "x": 248, "y": 531, "w": 181, "h": 272, "tol": 45 } },
+    { "role": "photo-4", "trigger": "scrollY:0", "type": "geometry-rect", "expected": { "x": 1223, "y": 537, "w": 177, "h": 265, "tol": 45 } },
+    { "role": "photo-5", "trigger": "scrollY:0", "type": "geometry-rect", "expected": { "x": 26, "y": 669, "w": 177, "h": 221, "tol": 45 } }
+  ]
+}

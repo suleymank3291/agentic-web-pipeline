@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Minimal Typed Hybrid V1 Contract Schema",
+  "type": "object",
+  "properties": {
+    "viewport": {
+      "type": "object",
+      "properties": {
+        "width": { "type": "number" },
+        "height": { "type": "number" }
+      },
+      "required": ["width", "height"]
+    },
+    "assertions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/assertion"
+      }
+    }
+  },
+  "required": ["viewport", "assertions"],
+  "definitions": {
+    "assertion": {
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "description": "Hedef elemanın data-calibration-role değeri"
+        },
+        "trigger": {
+          "type": "string",
+          "description": "Durak/Tetikleyici (ör: scrollY:0, on-mount, hover)"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "semantic-role",
+            "computed-style",
+            "geometry-painted-bounds-containment",
+            "geometry-viewport-overflow",
+            "page-horizontal-overflow",
+            "asset-loaded",
+            "lifecycle-state",
+            "timing",
+            "responsive-breakpoint"
+          ]
+        },
+        "expected": {
+          "type": "object",
+          "description": "Beklenen ölçüm değerleri"
+        }
+      },
+      "required": ["trigger", "type", "expected"]
+    }
+  }
+}

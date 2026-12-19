@@ -1,0 +1,46 @@
+{
+  "viewport": { "width": 1024, "height": 768 },
+  "assertions": [
+    {
+      "role": "hero-title-pass",
+      "trigger": "scrollY:0",
+      "type": "semantic-role",
+      "expected": { "tag": "h1" }
+    },
+    {
+      "role": "hero-title-pass",
+      "trigger": "scrollY:0",
+      "type": "computed-style",
+      "expected": { "property": "color", "value": "rgb(255, 0, 0)" }
+    },
+    {
+      "role": "logo-pass",
+      "trigger": "scrollY:0",
+      "type": "geometry-painted-bounds-containment",
+      "expected": {}
+    },
+    {
+      "role": "viewport-pass",
+      "trigger": "scrollY:0",
+      "type": "geometry-viewport-overflow",
+      "expected": {}
+    },
+    {
+      "trigger": "scrollY:0",
+      "type": "page-horizontal-overflow",
+      "expected": {}
+    },
+    {
+      "role": "image-pass",
+      "trigger": "scrollY:0",
+      "type": "asset-loaded",
+      "expected": {}
+    },
+    {
+      "role": "mounted-pass",
+      "trigger": "scrollY:0",
+      "type": "lifecycle-state",
+      "expected": { "state": "mounted" }
+    }
+  ]
+}

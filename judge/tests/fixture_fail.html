@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Judge Engine - FAIL Fixture</title>
+    <style>
+        body { margin: 0; padding: 0; font-family: sans-serif; }
+        
+        /* 1. semantic-role (FAIL) - Yanlis etiket, h2 olmaliydi */
+        div[data-calibration-role="hero-title-fail"] {
+            color: rgb(255, 0, 0);
+        }
+        
+        /* 3. geometry-painted-bounds-containment (FAIL) - Tasan icerik */
+        .container-fail {
+            width: 200px;
+            height: 200px;
+            background: #eee;
+            position: absolute; /* Positioning intentionally weird if needed */
+        }
+        .container-fail > div[data-calibration-role="logo-fail"] {
+            /* Trivial PASS trap (0x0) test OR actual overflow test */
+            /* Let's make it actually overflow the viewport for this test, or its descendants */
+            position: absolute;
+            left: -50px; /* Overflows left side of viewport */
+            width: 100px; height: 100px; background: red;
+        }
+        
+        /* 4. geometry-viewport-overflow (FAIL) */
+        div[data-calibration-role="viewport-fail"] {
+            width: 110vw; /* Tasar */
+            height: 50px;
+            background: red;
+        }
+
+        /* 5. asset-loaded (FAIL) - 0x0 boyut, bozuk yukleme simulasyonu */
+        img[data-calibration-role="image-fail"] {
+            width: 0px;
+            height: 0px;
+            display: none;
+        }
+        
+        /* Force page-level horizontal overflow */
+        .force-overflow {
+            position: absolute;
+            width: 150vw;
+            height: 1px;
+            top: 0;
+            left: 0;
+        }
+    </style>
+</head>
+<body>
+    <div data-calibration-role="hero-title-fail">Fail Title</div>
+    
+    <div class="container-fail">
+        <div data-calibration-role="logo-fail"></div>
+    </div>
+
+    <div data-calibration-role="viewport-fail"></div>
+
+    <img src="" data-calibration-role="image-fail" />
+    
+    <div class="force-overflow"></div>
+    <!-- mounted-fail is NOT in DOM -->
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Judge Engine - PASS Fixture</title>
+    <style>
+        body { margin: 0; padding: 0; font-family: sans-serif; overflow-x: hidden; }
+        
+        /* 1. semantic-role & computed-style */
+        h1[data-calibration-role="hero-title-pass"] {
+            color: rgb(255, 0, 0);
+        }
+        
+        /* 3. geometry-painted-bounds-containment */
+        .container-pass {
+            width: 200px;
+            height: 200px;
+            overflow: hidden;
+            background: #eee;
+            position: relative;
+        }
+        .container-pass > div[data-calibration-role="logo-pass"] {
+            width: 100px; height: 100px; background: blue;
+        }
+
+        /* 4. geometry-viewport-overflow */
+        div[data-calibration-role="viewport-pass"] {
+            width: 100vw;
+            height: 50px;
+            background: green;
+        }
+        
+        /* 5. asset-loaded */
+        img[data-calibration-role="image-pass"] {
+            width: 100px;
+            height: 100px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <h1 data-calibration-role="hero-title-pass">Pass Title</h1>
+    
+    <div class="container-pass">
+        <div data-calibration-role="logo-pass"></div>
+    </div>
+
+    <div data-calibration-role="viewport-pass"></div>
+
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-calibration-role="image-pass" />
+    
+    <div data-calibration-role="mounted-pass">I am mounted</div>
+</body>
+</html>
